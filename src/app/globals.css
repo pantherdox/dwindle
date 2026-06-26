@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0e1a;
+  --bg-elevated: #11162a;
+  --surface: #161b2e;
+  --surface-2: #1c2238;
+  --border: #232a44;
+  --border-strong: #2e3656;
+
+  --text: #e6e9f5;
+  --text-muted: #8b91ad;
+  --text-dim: #5b6184;
+
+  --primary: #8b5cf6;
+  --primary-hover: #7c4ef0;
+  --primary-soft: rgba(139, 92, 246, 0.15);
+
+  --accent: #34d399;
+  --accent-hover: #2ec48a;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --info: #60a5fa;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-dim: var(--text-dim);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+  --font-display: var(--font-display);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* Glow utility for selected role cards etc. */
+.glow-accent {
+  box-shadow: 0 0 0 1px var(--accent), 0 0 24px -4px rgba(52, 211, 153, 0.45);
+}
+.glow-primary {
+  box-shadow: 0 0 0 1px var(--primary), 0 0 24px -4px rgba(139, 92, 246, 0.45);
+}
+
+/* Markdown content rendered by src/lib/community/markdown.ts. Scoped to the
+   .markdown-body container so it doesn't leak into the rest of the app. */
+.markdown-body { color: var(--text); font-size: 0.875rem; line-height: 1.55; }
+.markdown-body p { margin: 0 0 0.65rem 0; }
+.markdown-body p:last-child { margin-bottom: 0; }
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  font-weight: 600; margin: 0.85rem 0 0.4rem 0;
+}
+.markdown-body h1 { font-size: 1.15rem; }
+.markdown-body h2 { font-size: 1.05rem; }
+.markdown-body h3 { font-size: 0.95rem; }
+.markdown-body code {
+  background: var(--surface-2); padding: 0.125rem 0.35rem;
+  border-radius: 4px; font-family: var(--font-jetbrains), monospace;
+  font-size: 0.8125rem;
+}
+.markdown-body pre {
+  background: var(--surface-2); padding: 0.65rem 0.85rem;
+  border-radius: 8px; overflow-x: auto; margin: 0.5rem 0;
+}
+.markdown-body pre code { background: transparent; padding: 0; }
+.markdown-body blockquote {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 0.75rem; color: var(--text-muted); margin: 0.5rem 0;
+}
+.markdown-body ul { margin: 0 0 0.65rem 1.1rem; list-style: disc; }
+.markdown-body li { margin-bottom: 0.2rem; }
+.markdown-body a { color: var(--primary); text-decoration: underline; text-decoration-color: var(--primary-soft); }
+.markdown-body a:hover { text-decoration-color: var(--primary); }
+.markdown-body .mention { color: var(--accent); font-weight: 500; }
+

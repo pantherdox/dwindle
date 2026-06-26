@@ -1,0 +1,64 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/moderation-rescan",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/dd-weekly-digest",
+      "schedule": "0 9 * * 1"
+    },
+    {
+      "path": "/api/cron/booking-auto-cancel",
+      "schedule": "*/30 * * * *"
+    },
+    {
+      "path": "/api/cron/proposal-expire",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/promotion-expire",
+      "schedule": "*/30 * * * *"
+    },
+    {
+      "path": "/api/cron/subscription-dunning",
+      "schedule": "0 */6 * * *"
+    },
+    {
+      "path": "/api/cron/news-poll",
+      "schedule": "*/30 * * * *"
+    },
+    {
+      "path": "/api/cron/funding-scrape",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/cron/weekly-leaderboard",
+      "schedule": "0 0 * * 1"
+    },
+    {
+      "path": "/api/cron/editorial-publish",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/newsletter-weekly",
+      "schedule": "30 3 * * 1"
+    },
+    {
+      "path": "/api/cron/spotlight-expire",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/cron/community-hot-rank",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/community-ama-digest",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/deal-alerts",
+      "schedule": "*/5 * * * *"
+    }
+  ]
+}
